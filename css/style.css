@@ -102,7 +102,7 @@ legend+*{clear:both}
 .prod figure{aspect-ratio:1;background:#fff;border:1px solid var(--line);margin-bottom:18px;display:flex;align-items:center;justify-content:center}
 .prod figure img{object-fit:contain;padding:10px}
 .prod h4{font:400 16px/1.5 Montserrat,sans-serif;margin:6px 0}
-@media print{.top,.words,#ritual,#analyze,#library,.actions{display:none!important}.step{break-inside:avoid}}
+@media print{.top,.budget,.guides,#handsfeet,.words,#ritual,#analyze,#library,.actions{display:none!important}.step{break-inside:avoid}}
 .prod .link{display:inline-block;margin-top:10px}
 .actions{text-align:center;margin-top:50px}
 
@@ -116,8 +116,61 @@ footer{border-top:1px solid var(--line);text-align:center;padding:70px 20px}
 .fade{opacity:0;transform:translateY(34px);transition:1s ease}
 .fade.in{opacity:1;transform:none}
 
+nav a[aria-current]{color:var(--glow)}
+.page{max-width:900px;margin:auto;padding:170px 6vw 90px;text-align:center}
+.page h1{font-weight:300;font-size:clamp(50px,7vw,104px);line-height:1;margin:20px 0 26px}
+.page em{color:var(--glow)}
+.page .lead{margin:0 auto}
+.page .mute{color:#cdbb9f}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin-top:44px}
+.jump a{border-bottom:1px solid #d9b57a66;padding-bottom:4px}
+.jump a:hover{color:var(--glow)}
+
+.guides{max-width:1180px;margin:auto}
+.guide{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw;border-top:1px solid var(--line);padding:70px 0;scroll-margin-top:20px}
+.ghead{position:sticky;top:30px;align-self:start}
+.ghead h2{margin-bottom:12px}
+.gbody h3{margin:26px 0 8px}
+.points{padding-left:20px;margin-bottom:18px}
+.points li{padding:7px 0 7px 6px}
+.points b{font-weight:500}
+.gbody a{color:var(--rose);border-bottom:1px solid}
+.src{margin-top:26px;color:var(--mute)}
+
+.budget{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin:0 auto 20px}
+.budget .chips{margin:0}
+.budget .chips button{color:var(--ink);border-color:var(--line)}
+.budget .chips button[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.budget-note{text-align:center;margin-top:16px}
+#hfResult .summary{margin-bottom:50px}
+
+.checker{max-width:1180px;margin:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:10px}
+.pair label{display:flex;flex-direction:column;gap:10px}
+textarea{font:300 15px/1.7 Montserrat,sans-serif;background:#fffaf3;color:var(--ink);border:1px solid var(--line);padding:16px;resize:vertical}
+textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
+button.link{background:none;border:0;border-bottom:1px solid;cursor:pointer;font-family:inherit;color:inherit}
+.checker .error{color:#a4442d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;margin-top:60px}
+.result-box{background:#fffaf3;border:1px solid var(--line);padding:34px}
+.result-box.wide{margin-top:28px}
+.result-box h3{margin:6px 0 18px}
+.ing{list-style:none}
+.ing li{border-top:1px solid var(--line);padding:16px 0 16px 14px;border-left:3px solid transparent}
+.ing li.lv-note{border-left-color:var(--glow)}
+.ing li.lv-warn{border-left-color:#c9783e}
+.ing li.lv-danger{border-left-color:#a4442d}
+.ing li>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.ing b{font:500 22px Cormorant,serif}
+.ing p{margin-top:4px}
+.alert.danger{border-color:#a4442d;color:#7c2f1d;margin:0 0 18px}
+details{margin-top:18px}
+summary{cursor:pointer}
+details p{margin-top:10px;font-size:13px}
+
 @media(max-width:860px){
- nav div{display:none}nav{grid-template-columns:1fr;justify-items:center}
+ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;padding:18px 16px}nav div{display:contents}nav .logo{order:-1;width:100%;text-align:center;font-size:26px}.hide-m{display:none}
+ .pair,.results{grid-template-columns:1fr}.guide{grid-template-columns:1fr;gap:20px}.ghead{position:static}
  .band{grid-template-columns:1fr}
  .hero{flex-direction:column;align-items:stretch;min-height:0}
  .hero figure{order:-1;position:relative;width:100%;height:58vh;min-height:380px}

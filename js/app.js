@@ -1,19 +1,11 @@
-import { PRODUCTS } from './products.js';
+import { el, photos, reveal, nav, productGrid, budgetBar } from './cards.js?v=1';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 import { closeUps } from './zoom.js';
 
 const $ = s => document.querySelector(s);
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text) n.textContent = text;
-  return n;
-};
-
-document.querySelectorAll('[data-p]').forEach(i => {
-  i.src = `https://images.pexels.com/photos/${i.dataset.p}/pexels-photo-${i.dataset.p}.jpeg?auto=compress&cs=tinysrgb&w=${i.dataset.w}`;
-});
+nav('index');
+photos();
 
 $('#lib').append(...LIBRARY.map(([name, use, text]) => {
   const a = el('article', 'fade');
@@ -21,8 +13,7 @@ $('#lib').append(...LIBRARY.map(([name, use, text]) => {
   return a;
 }));
 
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .12 });
-document.querySelectorAll('.fade').forEach(e => io.observe(e));
+reveal();
 
 // Choice chips
 document.querySelectorAll('.chips').forEach(group => {
@@ -211,7 +202,7 @@ function show(answers, ai, aiNote, shots) {
   if (ai) notes.push('A photo can miss things, and light or camera quality can change the result. This is not a medical diagnosis.');
   if (ai?.see_doctor) notes.unshift('Something in your photo is worth showing to a dermatologist before you try new products.');
   if (answers.allergy) notes.push('You have a known allergy: read each full ingredient list before buying.');
-  notes.push('Patch test: apply a little behind your ear for 2 or 3 days before using it on your face. Add one new product at a time.');
+  notes.push('Patch test: apply a little on your inner arm twice a day for 7 to 10 days before using it on your face. Add one new product at a time.');
   const alert = el('div', 'alert');
   alert.append(...notes.map(n => el('p', '', n)));
   box.append(alert);
@@ -219,7 +210,8 @@ function show(answers, ai, aiNote, shots) {
   const out = $('#result');
   const title = el('div', 'head routine');
   title.append(el('span', 'cap mute', 'Chosen for you'), el('h2', '', 'Your routine, curated'));
-  out.replaceChildren(box, title, part('Morning', routine.morning), part('Night', routine.night));
+  out.replaceChildren(box, title);
+  out.append(budgetBar(out), part('Morning', routine.morning), part('Night', routine.night));
   const actions = el('div', 'actions');
   const print = el('button', 'btn cap', 'Save or print my routine');
   print.onclick = () => window.print();
@@ -238,26 +230,7 @@ function part(label, steps) {
     const left = el('div');
     left.append(el('span', 'cap mute', `${label} · Step ${i + 1}`), el('h3', '', s.title));
     head.append(left, el('p', '', s.why));
-    const grid = el('div', 'prod');
-    grid.append(...PRODUCTS[s.cat].map((p, n, all) => {
-      const card = el('article');
-      const fig = el('figure');
-      const img = el('img');
-      img.src = p.img;
-      img.alt = `${p.brand} ${p.name}`;
-      img.loading = 'lazy';
-      img.onerror = () => img.replaceWith(el('span', 'mute', 'Photo unavailable'));
-      fig.append(img);
-      const tier = all.length === 3 ? ['Budget', 'Mid', 'Premium'][n] + ' pick · ' : '';
-      const link = el('a', 'link cap', 'Official page');
-      link.href = p.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      card.append(fig, el('span', 'cap mute', p.brand), el('h4', '', p.name),
-        el('p', 'mute', `${tier}about ₹${p.price}`), link);
-      return card;
-    }));
-    block.append(head, grid);
+    block.append(head, productGrid(s.cat));
     wrap.append(block);
   });
   return wrap;

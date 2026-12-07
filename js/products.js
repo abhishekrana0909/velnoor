@@ -321,5 +321,129 @@ export const PRODUCTS = {
    "url": "https://www.dotandkey.com/products/barrier-repair-sunscreen",
    "img": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/1-80.jpg?v=1793443552&width=600"
   }
+ ],
+ "handCream": [
+  {
+   "brand": "Earth Rhythm",
+   "name": "Hand Cream Cooling Aloe",
+   "price": 169,
+   "url": "https://earthrhythm.com/products/hand-cream-cooling-aloe",
+   "img": "https://cdn.shopify.com/s/files/1/0314/7084/5996/files/1-100_b49b8f50-664e-4be7-b657-b5301b4a9636.jpg?v=1759477418&width=600"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Softening Hand Cream",
+   "price": 249,
+   "url": "https://foxtale.in/products/softening-hand-cream-1",
+   "img": "https://cdn.shopify.com/s/files/1/0609/6096/4855/files/hand-cream.png?v=1782801015&width=600"
+  },
+  {
+   "brand": "Plum",
+   "name": "Vanilla Vibes Hand Cream by BodyLovin'",
+   "price": 275,
+   "url": "https://plumgoodness.com/products/vanilla-vibes-hand-cream-by-plum-body-lovin",
+   "img": "https://cdn.shopify.com/s/files/1/0390/2985/files/1_2f167742-8608-464c-933a-c1a6f0f13a5b.jpg?v=1745408284&width=600"
+  }
+ ],
+ "bodySun": [
+  {
+   "brand": "Minimalist",
+   "name": "SPF 30 Body Lotion",
+   "price": 474,
+   "url": "https://beminimalist.co/products/spf-30-body-lotion",
+   "img": "https://cdn.shopify.com/s/files/1/0410/9608/5665/products/SPF30BodyLotion1100-1.png?v=1649353641&width=600"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "Detan Body Sunscreen Lotion - 4% Niacinamide +1% Kojic Acid + SPF 50 PA++++",
+   "price": 499,
+   "url": "https://thedeconstruct.in/products/detan-sunscreen-body-lotion-4-niacinamide-1-kojic-acid-dipalmitate-spf-50-pa",
+   "img": "https://cdn.shopify.com/s/files/1/0712/5621/1737/files/Listing_Image_V2Artboard_17_converted.webp?v=1769873902&width=600"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "1% Hyaluronic Moisturizing Sunscreen Body Lotion",
+   "price": 699,
+   "url": "https://thedermaco.com/products/1-hyaluronic-moisturizing-sunscreen-body-lotion-200-ml",
+   "img": "https://cdn.shopify.com/s/files/1/0888/8057/8807/files/1_PDP_7fa2ede3-8564-4340-9593-ecc7ed652445.jpg?v=1774848931&width=600"
+  }
+ ],
+ "repair": [
+  {
+   "brand": "The Derma Co",
+   "name": "4% Urea Deep Moisturizing Cream with Lactic Acid and Ceramides",
+   "price": 329,
+   "url": "https://thedermaco.com/products/4-urea-deep-moisturizing-cream-with-urea-lactic-acid-and-ceramide-complex-100-gm",
+   "img": "https://cdn.shopify.com/s/files/1/0888/8057/8807/files/1-4_urea_deep_moisturizing_cream.jpg?v=1758286923&width=600"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Ultra Nourishing Body Lotion with Ceramides",
+   "price": 349,
+   "url": "https://foxtale.in/products/ultra-nourishing-body-lotion-with-ceramides-pentavitin-v3",
+   "img": "https://cdn.shopify.com/s/files/1/0609/6096/4855/files/Hula_Hoop_UNBL_-_Revised_-_V2-01.jpg?v=1764310446&width=600"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Barrier Repair Hyaluronic Acid Body Lotion",
+   "price": 395,
+   "url": "https://www.dotandkey.com/products/barrier-repair-hydrating-body-lotion-1",
+   "img": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/1.1.jpg?v=1744620761&width=600"
+  }
+ ],
+ "heel": [
+  {
+   "brand": "Fixderma",
+   "name": "Foot Cream for Cracked Heels",
+   "price": 208,
+   "url": "https://www.fixderma.com/products/foot-cream",
+   "img": "https://cdn.shopify.com/s/files/1/0505/3559/6226/files/FDFOOTCREAM60ML.webp?v=1773298333&width=600"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Foobetik Foot Cream",
+   "price": 276,
+   "url": "https://www.fixderma.com/products/foobetik-cream-50g",
+   "img": "https://cdn.shopify.com/s/files/1/0505/3559/6226/files/FDFOOBETIKCREAM50GM37537.webp?v=1756373086&width=600"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Fidelia Foot Cream",
+   "price": 345,
+   "url": "https://www.fixderma.com/products/fidelia-foot-cream-for-cracked-heels",
+   "img": "https://cdn.shopify.com/s/files/1/0505/3559/6226/files/Fidelia_Foot_Cream_First_Image.webp?v=1793274914&width=600"
+  }
+ ],
+ "cuticle": [
+  {
+   "brand": "Foxtale",
+   "name": "Nail Cuticle Oil",
+   "price": 199,
+   "url": "https://foxtale.in/products/nail-cuticle-oil-1",
+   "img": "https://cdn.shopify.com/s/files/1/0609/6096/4855/files/CUTICLE-OIL.jpg?v=1740464545&width=600"
+  }
+ ],
+ "tanBody": [
+  {
+   "brand": "Minimalist",
+   "name": "Niacinamide 5% Body Lotion",
+   "price": 284,
+   "url": "https://beminimalist.co/products/niacinamide-05-body-lotion",
+   "img": "https://cdn.shopify.com/s/files/1/0410/9608/5665/products/Nia5BodyLotion1100-1-min.png?v=1649958609&width=600"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Vitamin C + E Body Lotion",
+   "price": 395,
+   "url": "https://www.dotandkey.com/products/vitamin-c-e-super-bright-body-lotion-1",
+   "img": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/2_de4046ce-14f0-428d-9c30-5629ef752a60.jpg?v=1745240682&width=600"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Brightening Body Lotion with Niacinamide & Kojic Acid",
+   "price": 449,
+   "url": "https://foxtale.in/products/brightening-body-lotion-with-vitamin-c-niacinamide-hula-hoop",
+   "img": "https://cdn.shopify.com/s/files/1/0609/6096/4855/files/Hula_Hoop_-_Product_KV_-_Final_BBL_1080x1080_1_9455e3a0-9d7c-4c60-97a4-7ecc69ed3e86.jpg?v=1771409140&width=600"
+  }
  ]
 };
