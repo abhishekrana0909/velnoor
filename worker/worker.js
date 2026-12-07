@@ -3,14 +3,16 @@ const ORIGINS = ['https://abhishekrana0909.github.io'];
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 const KEYS = ['acne', 'marks', 'dryness', 'pores', 'redness', 'dull', 'lines'];
 const LEVELS = ['mild', 'moderate', 'marked'];
+const AREAS = ['forehead', 'nose', 'cheeks', 'chin', 'under_eyes'];
 
 const PROMPT = `You describe visible cosmetic skin features in a face photo. You do not diagnose.
 Look carefully at the forehead, nose, cheeks, chin and around the eyes.
 Reply with JSON only, in this exact shape:
-{"face_visible":true,"photo_quality":"good","summary":"...","observations":[{"key":"acne","level":"none","note":"..."}],"see_doctor":false}
+{"face_visible":true,"photo_quality":"good","summary":"...","observations":[{"key":"acne","level":"none","areas":[],"note":"..."}],"see_doctor":false}
 Give exactly one observation for each key: ${KEYS.join(', ')}.
 (acne = pimples, marks = dark spots or uneven tone, dryness = dry or flaky patches, pores = shine and visible pores, redness, dull = dull or rough texture, lines = fine lines)
 level is one of: none, ${LEVELS.join(', ')}. Use none when it is not clearly visible.
+areas: where you actually see it, up to two of: ${AREAS.join(', ')}. Empty when level is none.
 note: one short plain sentence to the person saying what you see and where, for example "Some shine on your forehead and nose."
 summary: 2 or 3 warm, honest sentences to the person about how the skin looks in this photo.
 Never name a disease, product, brand or ingredient. Never comment on beauty, age, gender or ethnicity.
@@ -30,7 +32,10 @@ export function parseReply(raw) {
   const list = Array.isArray(data.observations) ? data.observations : [];
   const observations = KEYS.map(key => list.find(o => o?.key === key))
     .filter(o => o && (o.level === 'none' || LEVELS.includes(o.level)))
-    .map(o => ({ key: o.key, level: o.level, note: text(o.note, 160) }));
+    .map(o => ({
+      key: o.key, level: o.level, note: text(o.note, 160),
+      areas: o.level !== 'none' && Array.isArray(o.areas) ? AREAS.filter(a => o.areas.includes(a)).slice(0, 2) : []
+    }));
   return {
     face_visible: data.face_visible === true,
     photo_quality: data.photo_quality === 'poor' ? 'poor' : 'good',

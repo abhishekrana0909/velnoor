@@ -1,6 +1,7 @@
 import { PRODUCTS } from './products.js';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
+import { closeUps } from './zoom.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -39,7 +40,7 @@ document.querySelectorAll('.chips').forEach(group => {
 const chosen = name => [...document.querySelectorAll(`[data-name="${name}"] [aria-pressed="true"]`)].map(b => b.value);
 
 // Photo: resized on the device before anything else happens
-let photo = null;
+let photo = null, full = null; // full: sharper copy for close-ups, never uploaded
 $('#photoNote').textContent = AI_ENDPOINT
   ? 'Daylight, no makeup, no filter.'
   : 'Automatic photo reading is not switched on yet. Your photo stays on your device, and your routine is built from your answers.';
@@ -60,6 +61,11 @@ $('#photo').addEventListener('change', async e => {
     for (let i = 0; i < d.length; i += 160, n++) sum += .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
     const light = sum / n;
     photo = c.toDataURL('image/jpeg', .85);
+    const big = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    full = el('canvas');
+    full.width = Math.round(bmp.width * big);
+    full.height = Math.round(bmp.height * big);
+    full.getContext('2d').drawImage(bmp, 0, 0, full.width, full.height);
     $('#preview').src = photo;
     $('#preview').hidden = false;
     $('#dropText').hidden = true;
@@ -68,7 +74,7 @@ $('#photo').addEventListener('change', async e => {
       : light > 215 ? 'This photo looks very bright. Try softer light.' : '';
     if (warn || AI_ENDPOINT) $('#photoNote').textContent = warn || 'Photo ready.';
   } catch {
-    photo = null;
+    photo = full = null;
     $('#preview').hidden = true;
     $('#dropText').hidden = false;
     $('#consentRow').hidden = true;
@@ -102,13 +108,15 @@ $('#form').addEventListener('submit', async e => {
   }
   $('#error').textContent = '';
 
-  let ai = null, aiNote = '';
+  let ai = null, aiNote = '', shots = null;
   if (AI_ENDPOINT && photo) {
     const btn = $('#submit');
     btn.disabled = true;
     btn.textContent = 'Reading your skin…';
     try {
+      const cutting = closeUps(full);
       ai = await readPhoto();
+      shots = await cutting;
       if (!ai.face_visible) { aiNote = 'No clear face was found in the photo, so this routine uses your answers only.'; ai = null; }
     } catch {
       aiNote = 'The photo could not be read just now, so this routine uses your answers only.';
@@ -116,10 +124,23 @@ $('#form').addEventListener('submit', async e => {
     btn.disabled = false;
     btn.textContent = 'Create my routine';
   }
-  show(answers, ai, aiNote);
+  show(answers, ai, aiNote, shots);
 });
 
-function show(answers, ai, aiNote) {
+function strip(list) {
+  const row = el('div', 'shots');
+  row.append(...list.map(s => {
+    const fig = el('figure');
+    const img = el('img');
+    img.src = s.src;
+    img.alt = `Close-up of your ${s.label.toLowerCase()}`;
+    fig.append(img, el('figcaption', '', s.label));
+    return fig;
+  }));
+  return row;
+}
+
+function show(answers, ai, aiNote, shots) {
   const seen = ai ? ai.findings.filter(x => CONCERNS[x.key]) : [];
   const concerns = [...new Set([...answers.concerns, ...seen.map(x => x.key)])];
   const routine = buildRoutine({ ...answers, concerns });
@@ -154,9 +175,13 @@ function show(answers, ai, aiNote) {
       fill.style.width = width[o.level] + '%';
       meter.append(fill);
       li.append(top, meter, el('p', 'mute', o.note));
+      const found = shots ? (o.areas || []).flatMap(x => shots[x] || []) : [];
+      if (found.length) li.append(strip(found));
       return li;
     }));
     box.append(areas);
+    // Nothing flagged: still show the close-ups, labelled as what they are.
+    if (shots && !seen.length) box.append(el('h3', 'sub', 'Close-ups from your photo'), strip(Object.values(shots).map(x => x[0])));
   }
 
   const dl = el('dl');
