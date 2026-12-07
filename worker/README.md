@@ -8,4 +8,4 @@ Needs a free Cloudflare account. No API key is needed.
 4. Publish the site again, then test with a real photo.
 
 Free allowance: 10,000 Neurons a day (Cloudflare pricing page, read 7 Dec 2026).
-The image message format has not been tested against a live account yet.
+Live and tested on 7 Dec 2026: https://velnoor-skin.velnoorskin.workers.dev

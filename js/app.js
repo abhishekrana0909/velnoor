@@ -1,6 +1,6 @@
 import { PRODUCTS } from './products.js';
 import { CONCERNS, LIBRARY, buildRoutine } from './rules.js';
-import { AI_ENDPOINT } from './config.js';
+import { AI_ENDPOINT } from './config.js?v=2';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => {
