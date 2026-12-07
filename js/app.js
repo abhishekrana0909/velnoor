@@ -1,5 +1,5 @@
 import { PRODUCTS } from './products.js';
-import { CONCERNS, LIBRARY, buildRoutine } from './rules.js';
+import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 
 const $ = s => document.querySelector(s);
@@ -126,19 +126,59 @@ function show(answers, ai, aiNote) {
 
   const box = el('div', 'summary');
   const head = el('div', 'head');
-  head.append(el('span', 'cap mute', 'Your skin report'), el('h2', '', 'Your routine, curated'));
+  head.append(el('span', 'cap mute', 'Your skin report'), el('h2', '', ai ? 'What we see in your skin' : 'What your answers tell us'));
+  box.append(head);
+
+  if (ai) {
+    if (ai.photo_quality === 'poor') aiNote = 'The photo quality was low, so treat the photo findings with caution.';
+    const intro = el('div', 'verdict');
+    const img = el('img');
+    img.src = photo;
+    img.alt = 'The photo you analyzed';
+    const words = el('div');
+    const names = seen.map(x => CONCERNS[x.key].toLowerCase()).join(', ');
+    words.append(el('span', 'cap mute', 'Result'),
+      el('h3', '', seen.length ? `Noticed: ${names}` : 'Nothing major stands out'),
+      el('p', '', ai.summary || (seen.length ? 'The details are listed below.' : 'Your skin looks fairly even in this photo.')));
+    intro.append(img, words);
+    box.append(intro);
+
+    const areas = el('ul', 'areas');
+    const width = { none: 6, mild: 36, moderate: 66, marked: 100 };
+    areas.append(...(ai.observations || []).map(o => {
+      const li = el('li');
+      const top = el('div');
+      top.append(el('span', '', CONCERNS[o.key]), el('span', 'level', o.level === 'none' ? 'Not noticed' : o.level));
+      const meter = el('div', 'meter');
+      const fill = el('i');
+      fill.style.width = width[o.level] + '%';
+      meter.append(fill);
+      li.append(top, meter, el('p', 'mute', o.note));
+      return li;
+    }));
+    box.append(areas);
+  }
+
   const dl = el('dl');
   const row = (k, v) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); };
   row('Skin type (your answer)', answers.type[0].toUpperCase() + answers.type.slice(1));
   row('Your goals', answers.concerns.map(c => CONCERNS[c]).join(', ') || 'Healthy daily care');
-  if (ai) {
-    row('Seen in your photo', seen.map(x => `${CONCERNS[x.key]} (${x.level})`).join(', ') || 'Nothing that stands out');
-    if (ai.photo_quality === 'poor') aiNote = 'The photo quality was low, so treat the photo findings with caution.';
+  box.append(dl);
+
+  if (concerns.length) {
+    box.append(el('h3', 'sub', 'What it means and what helps'));
+    box.append(...concerns.map(c => {
+      const item = el('div', 'insight');
+      const from = [seen.some(x => x.key === c) && 'seen in photo', answers.concerns.includes(c) && 'you told us'].filter(Boolean).join(' · ');
+      item.append(el('span', 'cap mute', from), el('h4', '', CONCERNS[c]),
+        el('p', '', INSIGHTS[c][0]), el('p', 'helps', INSIGHTS[c][1]));
+      return item;
+    }));
   }
-  box.append(head, dl);
 
   const notes = [...routine.notes];
   if (aiNote) notes.unshift(aiNote);
+  if (ai) notes.push('A photo can miss things, and light or camera quality can change the result. This is not a medical diagnosis.');
   if (ai?.see_doctor) notes.unshift('Something in your photo is worth showing to a dermatologist before you try new products.');
   if (answers.allergy) notes.push('You have a known allergy: read each full ingredient list before buying.');
   notes.push('Patch test: apply a little behind your ear for 2 or 3 days before using it on your face. Add one new product at a time.');
@@ -147,7 +187,9 @@ function show(answers, ai, aiNote) {
   box.append(alert);
 
   const out = $('#result');
-  out.replaceChildren(box, part('Morning', routine.morning), part('Night', routine.night));
+  const title = el('div', 'head routine');
+  title.append(el('span', 'cap mute', 'Chosen for you'), el('h2', '', 'Your routine, curated'));
+  out.replaceChildren(box, title, part('Morning', routine.morning), part('Night', routine.night));
   const actions = el('div', 'actions');
   const print = el('button', 'btn cap', 'Save or print my routine');
   print.onclick = () => window.print();

@@ -4,6 +4,17 @@ export const CONCERNS = {
   redness: 'Redness or stinging', dull: 'Dull or rough skin', lines: 'Fine lines'
 };
 
+// What each concern means and what helps. Fixed text, not written by the AI.
+export const INSIGHTS = {
+  acne: ['Pimples form when pores get blocked with oil and dead skin.', 'Gentle cleansing and salicylic acid. Avoid squeezing.'],
+  marks: ['Spots and tan are extra pigment, often left by sun or old pimples.', 'Daily sunscreen first, then niacinamide, vitamin C or alpha arbutin.'],
+  dryness: ['Dry skin is losing water faster than it can hold it.', 'Ceramides, hyaluronic acid and a gentle cleanser.'],
+  pores: ['Extra oil makes the skin shine and pores look larger.', 'Niacinamide and light, oil-free layers. Pores cannot be closed, only made less visible.'],
+  redness: ['Redness or stinging can mean the skin barrier is irritated.', 'Fewer products, calming ingredients and no strong acids.'],
+  dull: ['A build-up of dead surface cells can make skin look flat or rough.', 'Gentle exfoliation now and then, plus daily moisture.'],
+  lines: ['Fine lines come with time, sun and dryness.', 'Sunscreen every day, moisture, and a low-strength retinol if it suits you.']
+};
+
 const SERUMS = {
   salicylic: ['Salicylic acid serum', 'Clears inside the pores. Start 2 nights a week, then increase if your skin is comfortable.'],
   niacinamide: ['Niacinamide serum', 'Helps with oil, pores and marks, and is usually gentle.'],
