@@ -77,7 +77,7 @@ legend+*{clear:both}
 .areas{list-style:none;margin-bottom:48px}
 .areas li{border-top:1px solid var(--line);padding:16px 0}
 .areas li>div:first-child{display:flex;justify-content:space-between;gap:16px}
-.level{color:var(--rose);text-transform:capitalize}
+.level{color:var(--rose);display:inline-block}.level::first-letter{text-transform:uppercase}
 .meter{height:2px;background:var(--blush);margin:10px 0}
 .meter i{display:block;height:100%;background:var(--rose)}
 .sub{margin:56px 0 18px}
