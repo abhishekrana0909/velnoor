@@ -28,9 +28,8 @@ nav div:last-child{justify-content:flex-end}
 .hero h1{font-size:clamp(46px,6.2vw,100px);line-height:1.02;letter-spacing:-.02em;margin:26px 0}
 .lead{max-width:380px;color:var(--mute);margin-bottom:40px}
 .row{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
-.hero figure{position:relative;overflow:hidden;min-height:460px}
-.hero figure img{position:absolute;inset:0;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.09)}to{transform:none}}
+.hero figure{position:relative;overflow:hidden;min-height:460px;background:#e6d3c5}
+.hero figure img{position:absolute;inset:0}
 
 .words{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:30px 7vw;border-block:1px solid var(--line);color:var(--mute)}
 
@@ -115,7 +114,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:70px 20px}
 @media(max-width:860px){
  nav div{display:none}nav{grid-template-columns:1fr;justify-items:center}
  .hero,.band{grid-template-columns:1fr}
- .hero figure{order:-1;min-height:64vh}
+ .hero figure{order:-1;min-height:62vh}
  .hero .copy{align-items:center;text-align:center;padding:48px 24px 64px}
  .row{justify-content:center}
  .steps,.prod,.lib{grid-template-columns:1fr}
