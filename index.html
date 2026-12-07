@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velnoor | Velvet skin. Natural noor.</title>
+<meta name="description" content="A personal skin routine built from your photo and a few questions, using well-studied ingredients. Not sponsored. We sell nothing.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B1C17'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23F7F1EA' font-family='serif'>V</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="bar cap">Not sponsored · We sell nothing</div>
+<nav class="cap">
+ <div><a href="#ritual">The ritual</a><a href="#library">Ingredients</a></div>
+ <a class="logo" href="#">Velnoor</a>
+ <div><a href="#analyze">Analyze my skin</a></div>
+</nav>
+
+<header class="hero">
+ <div class="copy">
+  <span class="cap mute">Personal skin analysis</span>
+  <h1>Velvet skin.<br><em>Natural noor.</em></h1>
+  <p class="lead">One photo, a few questions, and a routine chosen for you from well-studied ingredients.</p>
+  <div class="row"><a class="btn cap" href="#analyze">Analyze my skin</a><a class="link cap" href="#ritual">How it works</a></div>
+ </div>
+ <figure><img data-p="3762758" data-w="1400" alt="Woman with fresh, glowing skin" style="object-position:50% 20%"></figure>
+</header>
+
+<div class="words cap"><span>Niacinamide</span><span>Ceramides</span><span>Hyaluronic acid</span><span>Retinol</span><span>Sunscreen</span></div>
+
+<section id="ritual">
+ <div class="head fade"><span class="cap mute">The ritual</span><h2>Three quiet steps to <em>your noor</em></h2></div>
+ <div class="steps">
+  <article class="fade"><figure><img data-p="30761656" data-w="800" alt="Round mirror on a dressing table"></figure><span class="cap mute">One</span><h3>Capture</h3><p class="mute">A clear photo in daylight, without makeup or filters.</p></article>
+  <article class="fade"><figure><img data-p="7233315" data-w="800" alt="Soft cream texture"></figure><span class="cap mute">Two</span><h3>Understand</h3><p class="mute">A few honest questions about your skin and safety.</p></article>
+  <article class="fade"><figure><img data-p="7815016" data-w="800" alt="Skincare bottle in warm light"></figure><span class="cap mute">Three</span><h3>Choose</h3><p class="mute">A morning and night routine. Order from any store you trust.</p></article>
+ </div>
+</section>
+
+<section class="band" id="analyze">
+ <figure><img data-p="40557483" data-w="1200" alt="Serum drop from a glass dropper"></figure>
+ <div class="copy">
+  <span class="cap">Your skin report</span>
+  <h2>Begin your <em>analysis</em></h2>
+  <form id="form" novalidate>
+   <fieldset>
+    <legend class="cap">Your photo (optional)</legend>
+    <label class="drop" for="photo"><img id="preview" alt="Your selected photo" hidden><span id="dropText">Take or upload a face photo</span></label>
+    <input type="file" id="photo" accept="image/*">
+    <p class="note" id="photoNote"></p>
+    <label class="tick" id="consentRow" hidden><input type="checkbox" id="consent"> <span>I agree to send this photo to Velnoor's AI service (Cloudflare Workers AI) for analysis. Velnoor does not save it.</span></label>
+   </fieldset>
+
+   <fieldset>
+    <legend class="cap">Your skin feels</legend>
+    <div class="chips" data-name="type" data-single>
+     <button type="button" value="oily">Oily</button><button type="button" value="dry">Dry</button><button type="button" value="combination">Combination</button><button type="button" value="normal">Normal</button>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend class="cap">What would you like to improve?</legend>
+    <div class="chips" data-name="concerns">
+     <button type="button" value="acne">Pimples</button><button type="button" value="marks">Dark spots or tan</button><button type="button" value="dryness">Dryness</button><button type="button" value="pores">Oil and pores</button><button type="button" value="redness">Redness or stinging</button><button type="button" value="dull">Dull or rough skin</button><button type="button" value="lines">Fine lines</button>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend class="cap">Your age</legend>
+    <div class="chips" data-name="age" data-single>
+     <button type="button" value="teen">Under 18</button><button type="button" value="adult">18 to 29</button><button type="button" value="mature">30 or older</button>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend class="cap">Safety (tick all that apply)</legend>
+    <label class="tick"><input type="checkbox" name="pregnant"> <span>Pregnant, breastfeeding or planning a pregnancy</span></label>
+    <label class="tick"><input type="checkbox" name="sensitive"> <span>My skin is sensitive</span></label>
+    <label class="tick"><input type="checkbox" name="rx"> <span>I use a prescription skin medicine</span></label>
+    <label class="tick"><input type="checkbox" name="allergy"> <span>I have a known skin allergy</span></label>
+   </fieldset>
+
+   <p class="error" id="error" role="alert"></p>
+   <button class="btn light cap" id="submit">Create my routine</button>
+  </form>
+ </div>
+</section>
+
+<section id="result" hidden></section>
+
+<section id="library">
+ <div class="head fade"><span class="cap mute">The library</span><h2>Ingredients with <em>a track record</em></h2></div>
+ <div class="lib" id="lib"></div>
+</section>
+
+<footer>
+ <div class="logo">Velnoor</div>
+ <p class="small">Velnoor gives cosmetic guidance, not a medical diagnosis. Patch test every new product. See a dermatologist for painful, spreading or long-lasting problems.</p>
+ <p class="small">Not sponsored, no affiliate links, nothing sold here. Product names and photos belong to their brands and are loaded from their official stores. A brand may ask for removal at any time. Prices were read on 7 December 2026 and may have changed. Editorial photos: Pexels.</p>
+</footer>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
