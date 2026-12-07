@@ -7,14 +7,14 @@
 <meta name="description" content="A personal skin routine built from your photo and a few questions, using well-studied ingredients. Not sponsored. We sell nothing.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B1C17'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23F7F1EA' font-family='serif'>V</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <div class="top">
 <nav class="cap">
- <div><a class="hide-m" href="#ritual">The ritual</a><a href="guide.html">Skin guide</a></div>
+ <div><a href="#ritual">The ritual</a><a href="#guide">Skin guide</a></div>
  <a class="logo" href="#">Velnoor</a>
- <div><a href="checker.html">Checker</a><a href="#analyze">Analyze my skin</a></div>
+ <div><a href="#checker">Checker</a><a href="#analyze">Analyze my skin</a></div>
 </nav>
 
 <header class="hero">
@@ -91,8 +91,176 @@
 
 <section id="result" hidden></section>
 
-<section id="library">
- <div class="head fade"><span class="cap mute">The library</span><h2>Ingredients with <em>a track record</em></h2></div>
+<section id="guide">
+ <div class="head fade"><span class="cap mute">The skin guide</span><h2>Know your skin, <em>simply</em></h2><p class="mute">Short guides built on advice from dermatologists. Tap a card to open it.</p></div>
+ <div class="cards" id="cards">
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-order"><span class="cap mute">01</span><span class="ct">Routine order</span><span class="mute">Thinnest first, sunscreen last.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-sunscreen"><span class="cap mute">02</span><span class="ct">Sunscreen</span><span class="mute">The step that protects every step.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-pimples"><span class="cap mute">03</span><span class="ct">Pimples</span><span class="mute">Gentle and patient wins.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-spots"><span class="cap mute">04</span><span class="ct">Dark spots</span><span class="mute">Protect first, then treat.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-types"><span class="cap mute">05</span><span class="ct">Oily or dry</span><span class="mute">Different skin, different basics.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-patch"><span class="cap mute">06</span><span class="ct">Patch test</span><span class="mute">Ten days that save your face.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-hands"><span class="cap mute">07</span><span class="ct">Hands</span><span class="mute">Daily care and a manicure.</span><span class="plus" aria-hidden="true">+</span></button>
+  <button type="button" class="card" aria-expanded="false" aria-controls="g-feet"><span class="cap mute">08</span><span class="ct">Feet</span><span class="mute">Cracked heels and a pedicure.</span><span class="plus" aria-hidden="true">+</span></button>
+ </div>
+ <div id="panels">
+  <div class="open" id="g-order" hidden><div class="gbody">
+   <ol class="points">
+    <li><b>Cleanse.</b> A gentle cleanser, then pat dry.</li>
+    <li><b>Treatment or serum.</b> Right after cleansing, so it reaches the skin.</li>
+    <li><b>Moisturiser.</b> Seals in water and the serum.</li>
+    <li><b>Sunscreen</b> in the morning, always after other skin care and before makeup.</li>
+   </ol>
+   <ul class="points">
+    <li>Vitamin C fits the morning, under sunscreen. Retinoids belong at night.</li>
+    <li>Keep it simple and add one new product at a time.</li>
+   </ul>
+   <p class="src cap">Source: <a href="https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order" target="_blank" rel="noopener">American Academy of Dermatology</a></p>
+    </div></div>
+  <div class="open" id="g-sunscreen" hidden><div class="gbody">
+   <ul class="points">
+    <li>Choose <b>broad-spectrum, SPF 30 or higher</b>.</li>
+    <li>Apply it about 15 minutes before you go out.</li>
+    <li>Do not miss the ears, neck and backs of your hands.</li>
+    <li>Reapply every 2 hours outdoors, and after sweating or swimming.</li>
+    <li>Sun is the main cause of tan, dark spots and early lines, so it matters even on cloudy days.</li>
+   </ul>
+   <p class="src cap">Sources: <a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen" target="_blank" rel="noopener">AAD</a> · <a href="https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/" target="_blank" rel="noopener">NHS</a></p>
+    </div></div>
+  <div class="open" id="g-pimples" hidden><div class="gbody">
+   <ul class="points">
+    <li>Wash twice a day and after sweating, with fingertips. Do not scrub.</li>
+    <li>Do not pop or squeeze. It can push the problem deeper and leave marks.</li>
+    <li>Use products labelled <b>non-comedogenic</b> or oil-free.</li>
+    <li>Give a treatment several weeks before judging it. Changing every few days irritates the skin.</li>
+    <li>See a doctor for painful, deep pimples, scarring, or acne that is not improving.</li>
+   </ul>
+   <p class="src cap">Sources: <a href="https://www.aad.org/public/diseases/acne/skin-care/tips" target="_blank" rel="noopener">AAD</a> · <a href="https://www.nhs.uk/conditions/acne/" target="_blank" rel="noopener">NHS</a></p>
+    </div></div>
+  <div class="open" id="g-spots" hidden><div class="gbody">
+   <ul class="points">
+    <li>Daily sunscreen comes first. Without it, spots come back.</li>
+    <li>Helpful ingredients: niacinamide, vitamin C, alpha arbutin, azelaic acid.</li>
+    <li>Results take months, not days.</li>
+    <li>Never use steroid creams for fairness. Check our <a href="#checker">ingredient checker</a> if unsure.</li>
+    <li>See a doctor if a spot changes size, shape or colour, or if dark patches spread.</li>
+   </ul>
+   <p class="src cap">Source: <a href="https://www.aad.org/public/diseases/a-z/melasma-treatment" target="_blank" rel="noopener">American Academy of Dermatology</a></p>
+    </div></div>
+  <div class="open" id="g-types" hidden><div class="gbody">
+   <h3>Oily skin</h3>
+   <ul class="points">
+    <li>A mild foaming wash. Harsh washes can make skin produce more oil.</li>
+    <li>Still moisturise: a light gel, oil-free and non-comedogenic.</li>
+   </ul>
+   <h3>Dry skin</h3>
+   <ul class="points">
+    <li>Short baths of 5 to 10 minutes in lukewarm water.</li>
+    <li>A gentle, fragrance-free cleanser.</li>
+    <li>Moisturise within minutes of washing, while skin is still damp.</li>
+    <li>Creams and ointments hold water better than lotions.</li>
+   </ul>
+   <p class="src cap">Sources: <a href="https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" target="_blank" rel="noopener">AAD: oily skin</a> · <a href="https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin" target="_blank" rel="noopener">AAD: dry skin</a></p>
+    </div></div>
+  <div class="open" id="g-patch" hidden><div class="gbody">
+   <ol class="points">
+    <li>Apply a coin-sized amount to your inner arm or the bend of your elbow.</li>
+    <li>Do this twice a day for 7 to 10 days. Rinse-off products stay on for their usual time.</li>
+    <li>No redness, itching or swelling? It is probably fine to use.</li>
+    <li>A reaction? Wash it off and stop using it.</li>
+   </ol>
+   <p class="mute">Retinol and acids may tingle a little at first. That is not always an allergy.</p>
+   <p class="src cap">Source: <a href="https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products" target="_blank" rel="noopener">American Academy of Dermatology</a></p>
+    </div></div>
+  <div class="open" id="g-hands" hidden><div class="gbody">
+   <ul class="points">
+    <li>Wash with lukewarm water and pat dry. Apply hand cream while hands are still slightly damp.</li>
+    <li>Keep a cream with you and reapply after every wash, and after sanitiser dries.</li>
+    <li>Thick, fragrance-free creams in a tube work better than thin pump lotions.</li>
+    <li>The backs of your hands tan too. Use sunscreen on them and reapply after washing.</li>
+    <li>Painful, cracked or scaly hands that do not improve may be hand eczema. See a dermatologist.</li>
+   </ul>
+   <h3>Manicure at home</h3>
+   <ol class="points">
+    <li>Remove old polish and wash your hands.</li>
+    <li>Trim nails and file them gently in one direction.</li>
+    <li><b>Leave your cuticles alone.</b> Cutting or pushing them back can let infection in.</li>
+    <li>Massage in cuticle oil, or petroleum jelly at bedtime.</li>
+    <li>Finish with hand cream. Give your nails breaks from polish.</li>
+   </ol>
+   <p class="src cap">Sources: <a href="https://www.aad.org/public/everyday-care/skin-care-basics/dry/coronavirus-handwashing" target="_blank" rel="noopener">AAD: dry hands</a> · <a href="https://www.aad.org/public/everyday-care/nail-care-secrets/basics/pedicures/manicure-pedicure-safety" target="_blank" rel="noopener">AAD: manicure safety</a> · <a href="https://www.aad.org/public/diseases/eczema/types/hand-eczema" target="_blank" rel="noopener">AAD: hand eczema</a></p>
+     <p><a class="link cap" href="#handsfeet">Get your hands &amp; feet routine</a></p>
+  </div></div>
+  <div class="open" id="g-feet" hidden><div class="gbody">
+   <ul class="points">
+    <li>Keep baths to 5 to 10 minutes and use a gentle, fragrance-free cleanser.</li>
+    <li>Right after bathing, while skin is damp, apply a thick cream with <b>urea</b>, an AHA or salicylic acid to the heels.</li>
+    <li>At night: cream, a thin layer of petroleum jelly on top, then cotton socks.</li>
+    <li>Avoid open-backed shoes, worn-out shoes and shoes that do not fit.</li>
+    <li><b>Diabetes?</b> Check your feet every day. Deep cracks can get infected, so show them to a doctor early.</li>
+    <li>Thick, yellow or crumbly toenails may be a fungal infection that needs treatment.</li>
+   </ul>
+   <h3>Pedicure at home</h3>
+   <ol class="points">
+    <li>Soak your feet in lukewarm water for a few minutes only.</li>
+    <li>Gently smooth rough skin with a foot file. Never use blades. Skip this step if you have diabetes.</li>
+    <li>Trim toenails straight across.</li>
+    <li>Leave the cuticles alone.</li>
+    <li>Heel cream, then socks.</li>
+   </ol>
+   <p class="mute">At a salon: make sure tools are sterilised and foot baths are cleaned, and do not shave your legs for 24 hours before.</p>
+   <p class="src cap">Sources: <a href="https://www.aad.org/news/how-to-care-dry-cracked-heels" target="_blank" rel="noopener">AAD: cracked heels</a> · <a href="https://www.aad.org/public/diseases/a-z/diabetes-skin-care" target="_blank" rel="noopener">AAD: diabetes skin care</a> · <a href="https://www.aad.org/public/everyday-care/nail-care-secrets/basics/pedicures/manicure-pedicure-safety" target="_blank" rel="noopener">AAD: pedicure safety</a> · <a href="https://www.nhs.uk/conditions/fungal-nail-infection/" target="_blank" rel="noopener">NHS: fungal nails</a></p>
+     <p><a class="link cap" href="#handsfeet">Get your hands &amp; feet routine</a></p>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="handsfeet">
+ <figure><img data-p="7670680" data-w="1200" alt="White skincare jars with gold details" style="object-position:50% 65%"></figure>
+ <div class="copy">
+  <span class="cap">Hands &amp; feet</span>
+  <h2>Your hands &amp; feet <em>routine</em></h2>
+  <form id="hf" novalidate>
+   <fieldset>
+    <legend class="cap">Your hands</legend>
+    <div class="chips" data-name="hands">
+     <button type="button" value="dry">Dry or rough</button><button type="button" value="tan">Dark or tanned</button><button type="button" value="cuticle">Dry cuticles</button>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend class="cap">Your feet</legend>
+    <div class="chips" data-name="feet" data-single>
+     <button type="button" value="cracked">Cracked heels</button><button type="button" value="rough">Dry, rough feet</button>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend class="cap">Safety (tick all that apply)</legend>
+    <label class="tick"><input type="checkbox" name="diabetes"> <span>I have diabetes</span></label>
+    <label class="tick"><input type="checkbox" name="pregnant"> <span>Pregnant, breastfeeding or planning a pregnancy</span></label>
+   </fieldset>
+   <p class="error" id="hfError" role="alert"></p>
+   <button class="btn light cap">Create my routine</button>
+  </form>
+ </div>
+</section>
+
+<section id="hfResult" hidden></section>
+
+<section id="checker">
+ <div class="head fade"><span class="cap mute">Ingredient checker</span><h2>Read the label, <em>clearly</em></h2><p class="mute">Paste the ingredient list from the back of a product. Add a second product to see if they clash.</p></div>
+ <div class="checker">
+ <form id="check" novalidate>
+  <div class="pair">
+   <label><span class="cap mute">Product 1</span><textarea id="a" rows="7" placeholder="Aqua, Niacinamide, Glycerin, Zinc PCA, ..."></textarea></label>
+   <label><span class="cap mute">Product 2 (optional)</span><textarea id="b" rows="7" placeholder="Paste a second list to check them together"></textarea></label>
+  </div>
+  <p class="error" id="checkError" role="alert"></p>
+  <div class="row"><button class="btn cap">Check ingredients</button><button type="button" class="link cap" id="sample">Try an example</button></div>
+ </form>
+ <div id="out" aria-live="polite"></div>
+ <p class="small">This checker uses a fixed list of about 35 well-known ingredients and groups. It does not know every ingredient, and the amount of each one matters. It is not medical advice. Cautions follow general guidance from dermatology sources such as the <a href="https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care" target="_blank" rel="noopener">American Academy of Dermatology</a>.</p>
+</div>
+ <div class="head sub-head fade"><span class="cap mute">The library</span><h2>Ingredients with <em>a track record</em></h2></div>
  <div class="lib" id="lib"></div>
 </section>
 
@@ -101,6 +269,6 @@
  <p class="small">Velnoor gives cosmetic guidance, not a medical diagnosis. Patch test every new product. See a dermatologist for painful, spreading or long-lasting problems.</p>
  <p class="small">Not sponsored, no affiliate links, nothing sold here. Product names and photos belong to their brands and are loaded from their official stores. A brand may ask for removal at any time. Prices were read on 7 December 2026 and may have changed. Editorial photos: Pexels.</p>
 </footer>
-<script type="module" src="js/app.js?v=7"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>

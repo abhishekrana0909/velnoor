@@ -168,7 +168,30 @@ details{margin-top:18px}
 summary{cursor:pointer}
 details p{margin-top:10px;font-size:13px}
 
+#guide{max-width:1300px;margin:auto}
+#guide .head p,#checker .head p{max-width:520px;margin:14px auto 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fffaf3;border:1px solid var(--line);padding:26px 24px 22px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:160px;text-align:left;font:inherit;color:inherit;transition:border-color .3s,background .3s}
+.card:hover{border-color:var(--glow)}
+.card .ct{font:400 28px/1.2 Cormorant,serif}
+.card .plus{margin-top:auto;font:300 28px/1 Cormorant,serif;color:var(--rose)}
+.card[aria-expanded=true]{background:var(--ink);color:#f4e6cf;border-color:var(--ink)}
+.card[aria-expanded=true] .mute{color:#cdbb9f}
+.card[aria-expanded=true] .plus{color:var(--glow)}
+.open{grid-column:1/-1;background:#fffaf3;border:1px solid var(--glow);padding:40px 44px}
+.open .gbody{columns:2;column-gap:5vw}
+.open .gbody>*{break-inside:avoid}
+.open .gbody h3{break-after:avoid;margin-top:0}
+.open .gbody .points{margin-bottom:22px}
+#checker{background:#efe5d7}
+#checker .checker{max-width:1180px;margin:auto}
+.sub-head{margin-top:110px}
+#checker .lib article{background:none}
+
 @media(max-width:860px){
+ .cards{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:130px;padding:18px 16px}.card .ct{font-size:23px}
+ .open{padding:26px 20px}.open .gbody{columns:1}
+
  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;padding:18px 16px}nav div{display:contents}nav .logo{order:-1;width:100%;text-align:center;font-size:26px}.hide-m{display:none}
  .pair,.results{grid-template-columns:1fr}.guide{grid-template-columns:1fr;gap:20px}.ghead{position:static}
  .band{grid-template-columns:1fr}

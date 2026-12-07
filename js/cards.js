@@ -80,22 +80,3 @@ export function budgetBar(scope) {
   apply(0);
   return bar;
 }
-
-const LINKS = [['index.html#ritual', 'The ritual', 'hide-m'], ['guide.html', 'Skin guide'], ['checker.html', 'Checker'], ['index.html#analyze', 'Analyze my skin']];
-// Same navigation on every page.
-export function nav(here) {
-  const n = document.querySelector('nav');
-  if (!n) return;
-  const link = ([href, text, cls]) => {
-    const a = el('a', cls || '', text);
-    a.href = here === 'index' && href.startsWith('index.html') ? href.slice(10) : href;
-    if (href === here + '.html') a.setAttribute('aria-current', 'page');
-    return a;
-  };
-  const left = el('div'), right = el('div');
-  left.append(...LINKS.slice(0, 2).map(link));
-  right.append(...LINKS.slice(2).map(link));
-  const logo = el('a', 'logo', 'Velnoor');
-  logo.href = here === 'index' ? '#' : 'index.html';
-  n.replaceChildren(left, logo, right);
-}

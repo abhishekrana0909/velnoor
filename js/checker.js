@@ -1,7 +1,6 @@
-import { el, nav } from './cards.js?v=1';
+import { el } from './cards.js?v=2';
 import { readList, clashes } from './ingredients.js?v=1';
 
-nav('checker');
 const $ = s => document.querySelector(s);
 
 const LEVEL = { note: 'Use with care', warn: 'Ask a doctor first', danger: 'Avoid' };

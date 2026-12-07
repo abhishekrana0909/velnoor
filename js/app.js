@@ -1,10 +1,11 @@
-import { el, photos, reveal, nav, productGrid, budgetBar } from './cards.js?v=1';
+import { el, photos, reveal, productGrid, budgetBar } from './cards.js?v=2';
+import './guide.js?v=3';
+import './checker.js?v=3';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 import { closeUps } from './zoom.js';
 
 const $ = s => document.querySelector(s);
-nav('index');
 photos();
 
 $('#lib').append(...LIBRARY.map(([name, use, text]) => {
@@ -16,7 +17,7 @@ $('#lib').append(...LIBRARY.map(([name, use, text]) => {
 reveal();
 
 // Choice chips
-document.querySelectorAll('.chips').forEach(group => {
+document.querySelectorAll('#form .chips').forEach(group => {
   const buttons = [...group.children];
   buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
   group.addEventListener('click', e => {

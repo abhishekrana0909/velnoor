@@ -1,10 +1,7 @@
-import { el, photos, nav, productGrid, budgetBar } from './cards.js?v=1';
-
-nav('guide');
-photos();
+import { el, productGrid, budgetBar } from './cards.js?v=2';
 
 const $ = s => document.querySelector(s);
-document.querySelectorAll('.chips').forEach(group => {
+document.querySelectorAll('#hf .chips').forEach(group => {
   const buttons = [...group.children];
   buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
   group.addEventListener('click', e => {
@@ -79,3 +76,29 @@ $('#hf').addEventListener('submit', e => {
   out.hidden = false;
   out.scrollIntoView();
 });
+
+// Guide cards: one open at a time, its text opens right under the card's row.
+const cards = [...document.querySelectorAll('#cards .card')];
+function close() {
+  cards.forEach(c => { c.setAttribute('aria-expanded', 'false'); c.querySelector('.plus').textContent = '+'; });
+  document.querySelectorAll('#cards .open').forEach(p => { p.hidden = true; $('#panels').append(p); });
+}
+cards.forEach((card, i) => card.addEventListener('click', () => {
+  const was = card.getAttribute('aria-expanded') === 'true';
+  close();
+  if (was) return;
+  const cols = getComputedStyle($('#cards')).gridTemplateColumns.split(' ').length;
+  const last = cards[Math.min(Math.ceil((i + 1) / cols) * cols, cards.length) - 1];
+  const panel = $('#' + card.getAttribute('aria-controls'));
+  last.after(panel);
+  panel.hidden = false;
+  card.setAttribute('aria-expanded', 'true');
+  card.querySelector('.plus').textContent = '−';
+}));
+// A link to one guide (e.g. #hands) opens that card.
+const opened = location.hash.slice(1);
+const fromLink = cards.find(c => c.getAttribute('aria-controls') === 'g-' + opened);
+if (fromLink) {
+  fromLink.click();
+  addEventListener('load', () => fromLink.scrollIntoView({ behavior: 'instant', block: 'start' }));
+}
