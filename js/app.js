@@ -127,6 +127,8 @@ $('#form').addEventListener('submit', async e => {
   show(answers, ai, aiNote, shots);
 });
 
+const SAID = { forehead: /forehead/i, nose: /nose/i, cheeks: /cheek/i, chin: /chin/i, under_eyes: /under[- ]?(your )?eyes?|around (the |your )?eyes/i };
+
 function strip(list) {
   const row = el('div', 'shots');
   row.append(...list.map(s => {
@@ -165,21 +167,24 @@ function show(answers, ai, aiNote, shots) {
     box.append(intro);
 
     const areas = el('ul', 'areas');
-    const width = { none: 6, mild: 36, moderate: 66, marked: 100 };
-    areas.append(...(ai.observations || []).map(o => {
+    const width = { mild: 36, moderate: 66, marked: 100 };
+    areas.append(...(ai.observations || []).filter(o => o.level !== 'none').map(o => {
       const li = el('li');
       const top = el('div');
-      top.append(el('span', '', CONCERNS[o.key]), el('span', 'level', o.level === 'none' ? 'Not noticed' : o.level));
+      top.append(el('span', '', CONCERNS[o.key]), el('span', 'level', o.level));
       const meter = el('div', 'meter');
       const fill = el('i');
       fill.style.width = width[o.level] + '%';
       meter.append(fill);
       li.append(top, meter, el('p', 'mute', o.note));
-      const found = shots ? (o.areas || []).flatMap(x => shots[x] || []) : [];
+      // If the AI named no area, use the places its own sentence mentions.
+      const where = o.areas?.length ? o.areas : Object.entries(SAID).filter(([, re]) => re.test(o.note)).map(([k]) => k);
+      const found = shots ? where.flatMap(x => shots[x] || []) : [];
       if (found.length) li.append(strip(found));
       return li;
     }));
     box.append(areas);
+    if (!shots) box.append(el('p', 'mute', 'Close-ups need a straight photo showing your whole face.'));
     // Nothing flagged: still show the close-ups, labelled as what they are.
     if (shots && !seen.length) box.append(el('h3', 'sub', 'Close-ups from your photo'), strip(Object.values(shots).map(x => x[0])));
   }
