@@ -47,35 +47,28 @@ function tear() {
 tear();
 new ResizeObserver(tear).observe(hero);
 
-// Letters flicker through random letters and settle, left to right.
-function scramble() {
+// Heading: each word rises softly out of its own line, one after another, then the rest of the copy fades in.
+function reveal() {
   const h1 = hero.querySelector('h1');
   h1.setAttribute('aria-label', h1.textContent);
-  const chars = [];
-  [...h1.childNodes].forEach(n => {
-    if (n.nodeType !== 3) return;
+  let n = 0;
+  [...h1.childNodes].forEach(node => {
+    if (node.nodeType !== 3) return;
     const frag = document.createDocumentFragment();
-    [...n.textContent].forEach(c => {
-      const s = document.createElement('span');
-      s.className = 'ch';
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = c;
-      frag.append(s);
-      chars.push({ s, c });
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part.trim()) { frag.append(part); return; }
+      const outer = document.createElement('span'), inner = document.createElement('span');
+      outer.className = 'w';
+      outer.setAttribute('aria-hidden', 'true');
+      inner.className = 'wi';
+      inner.style.setProperty('--d', (.15 + n++ * .14) + 's');
+      inner.textContent = part;
+      outer.append(inner);
+      frag.append(outer);
     });
-    n.replaceWith(frag);
+    node.replaceWith(frag);
   });
-  const G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-  const t0 = performance.now();
-  (function frame(now) {
-    const p = (now - t0) / 1300;
-    chars.forEach(({ s, c }, i) => {
-      const local = (p - i / chars.length * .65) / .35;
-      if (c === ' ' || local >= 1) { s.textContent = c; s.style.opacity = 1; }
-      else if (local <= 0) s.style.opacity = 0;
-      else { s.style.opacity = .4 + local * .6; s.textContent = G[Math.floor(Math.random() * G.length)]; }
-    });
-    if (p < 1.05) requestAnimationFrame(frame);
-  })(t0);
+  hero.style.setProperty('--after', (.15 + n * .14 + .25) + 's');
+  hero.classList.add('play');
 }
-if (matchMedia('(prefers-reduced-motion:no-preference)').matches) scramble();
+if (matchMedia('(prefers-reduced-motion:no-preference)').matches) reveal();

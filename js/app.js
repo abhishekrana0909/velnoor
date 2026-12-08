@@ -1,7 +1,7 @@
 import { el, photos, reveal, productGrid, budgetBar } from './cards.js?v=2';
 import './guide.js?v=4';
 import './checker.js?v=3';
-import './motion.js?v=2';
+import './motion.js?v=3';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 import { closeUps } from './zoom.js';
