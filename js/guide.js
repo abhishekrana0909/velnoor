@@ -44,13 +44,11 @@ export function handsFeet({ hands, feet, diabetes, pregnant }) {
 
 function part(label, steps) {
   const wrap = el('div');
-  wrap.append(el('h2', 'time', label));
+  wrap.append(el('h3', 'time', label));
   steps.forEach((s, i) => {
     const block = el('div', 'step');
     const head = el('header');
-    const left = el('div');
-    left.append(el('span', 'cap mute', `${label} · Step ${i + 1}`), el('h3', '', s.title));
-    head.append(left, el('p', '', s.why));
+    head.append(el('h3', '', `${i + 1}. ${s.title}`), el('p', '', s.why));
     block.append(head, productGrid(s.cat));
     wrap.append(block);
   });
@@ -67,12 +65,18 @@ $('#hf').addEventListener('submit', e => {
   }
   const r = handsFeet(answers);
   const out = $('#hfResult');
-  const title = el('div', 'head routine');
+  const left = el('div', 'summary');
+  const title = el('div', 'head');
   title.append(el('span', 'cap mute', 'Chosen for you'), el('h2', '', 'Your hands & feet routine'));
-  const alert = el('div', 'alert summary');
+  const alert = el('div', 'alert');
   alert.append(...r.notes.map(n => el('p', '', n)));
-  out.replaceChildren(title, alert, budgetBar(out), part('Day', r.day));
-  if (r.night.length) out.append(part('Night', r.night));
+  left.append(title, alert);
+  const plan = el('div', 'plan');
+  const cols = el('div', 'plan-cols');
+  cols.append(part('Day', r.day));
+  if (r.night.length) cols.append(part('Night', r.night));
+  plan.append(budgetBar(plan), cols);
+  out.replaceChildren(left, plan);
   out.hidden = false;
   out.scrollIntoView();
 });

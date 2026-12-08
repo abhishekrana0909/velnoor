@@ -5,49 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Velnoor | Velvet skin. Natural noor.</title>
 <meta name="description" content="A personal skin routine built from your photo and a few questions, using well-studied ingredients. Not sponsored. We sell nothing.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B1C17'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23F7F1EA' font-family='serif'>V</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231d1410'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23F7F1EA' font-family='serif'>V</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
-<nav class="cap glass">
- <div><a href="#ritual">The ritual</a><a href="#guide">Skin guide</a></div>
- <a class="logo" href="#">Velnoor</a>
- <div><a href="#checker">Checker</a><a href="#analyze">Analyze my skin</a></div>
-</nav>
-<div class="top">
-
-<header class="hero">
- <div class="copy">
-  <span class="cap mute">Personal skin analysis</span>
-  <h1>Velvet skin.<br><em>Natural noor.</em></h1>
-  <p class="lead">One photo, a few questions, and a routine chosen for you from well-studied ingredients.</p>
-  <div class="row"><a class="btn cap glass" href="#analyze">Analyze my skin</a><a class="link cap" href="#ritual">How it works</a></div>
-  <span class="cap trust">Not sponsored · We sell nothing</span>
+<header class="hero" id="top">
+ <div class="bar">
+  <a class="logo" href="#top">Velnoor</a>
+  <nav class="links"><a href="#top" aria-current="page">Home</a><a href="#ritual">Ritual</a><a href="#analyze">Analyze</a><a href="#guide">Skin guide</a><a href="#checker">Checker</a></nav>
+  <a class="btn btn-sm" href="#analyze">Analyze my skin</a>
  </div>
- <div class="chip glass cap" aria-hidden="true">AI skin reading<b>478 face points</b><i></i></div>
- <figure><img data-p="7815016" data-w="1800" alt="Cream skincare bottle and stone bowl in golden light" style="object-position:50% 68%"></figure>
+ <div class="portrait"><img src="https://images.pexels.com/photos/3762758/pexels-photo-3762758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Woman with clear, glowing skin touching her cheek"></div>
+ <svg class="paper" aria-hidden="true">
+  <defs>
+   <filter id="fibre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+   <filter id="lift" x="-10%" y="-10%" width="130%" height="120%"><feDropShadow dx="7" dy="5" stdDeviation="9" flood-color="#5b3826" flood-opacity=".38"/></filter>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g filter="url(#lift)"><path id="rim" filter="url(#fibre)"/><path id="sheet"/></g>
+  <path id="grainy" filter="url(#grain)"/>
+ </svg>
+ <div class="copy">
+  <h1>Velvet Skin,<br>Natural Noor</h1>
+  <p>One photo and a few questions. A routine chosen for you from well-studied ingredients.</p>
+  <div class="row"><a class="btn" href="#analyze">Analyze My Skin</a><a class="btn out" href="#ritual">See How It Works</a></div>
+  <ul class="feats">
+   <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3"/></svg>Well-studied ingredients</li>
+   <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><path d="M8.5 15c2 1.6 5 1.6 7 0"/></svg>AI photo reading</li>
+   <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Not sponsored, we sell nothing</li>
+  </ul>
+ </div>
 </header>
-</div>
 
-<main class="sheet">
-
-<div class="words cap"><span>Niacinamide</span><span>Ceramides</span><span>Hyaluronic acid</span><span>Retinol</span><span>Sunscreen</span></div>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="rest">
 
 <section id="ritual">
- <div class="head fade"><span class="cap mute">The ritual</span><h2>Three quiet steps to <em>your noor</em></h2></div>
+ <h2>Three quiet steps to <em>your noor</em></h2>
  <div class="steps">
-  <article class="fade"><figure><img data-p="30761656" data-w="800" alt="Round mirror on a dressing table"><figcaption class="glass cap">01 Capture</figcaption></figure><span class="cap mute">One</span><h3>Capture</h3><p class="mute">A clear photo in daylight, without makeup or filters.</p></article>
-  <article class="fade"><figure><img data-p="7797441" data-w="800" alt="Amber serum bottle on a stone tray with dried flowers"><figcaption class="glass cap">02 Understand</figcaption></figure><span class="cap mute">Two</span><h3>Understand</h3><p class="mute">A few honest questions about your skin and safety.</p></article>
-  <article class="fade"><figure><img data-p="7670680" data-w="800" alt="White skincare jars with gold details" style="object-position:50% 65%"><figcaption class="glass cap">03 Choose</figcaption></figure><span class="cap mute">Three</span><h3>Choose</h3><p class="mute">A morning and night routine. Order from any store you trust.</p></article>
+  <article class="g"><figure><img data-p="30761656" data-w="300" alt="Round mirror on a dressing table"></figure><div><span class="cap mute">One</span><h3>Capture</h3><p class="mute">A clear daylight photo, no makeup or filters.</p></div></article>
+  <article class="g"><figure><img data-p="7797441" data-w="300" alt="Amber serum bottle on a stone tray"></figure><div><span class="cap mute">Two</span><h3>Understand</h3><p class="mute">A few honest questions about skin and safety.</p></div></article>
+  <article class="g"><figure><img data-p="7670680" data-w="300" alt="White skincare jars" style="object-position:50% 65%"></figure><div><span class="cap mute">Three</span><h3>Choose</h3><p class="mute">A morning and night routine. Buy anywhere.</p></div></article>
  </div>
 </section>
 
-<section class="band" id="analyze">
- <figure><img data-p="12572315" data-w="1200" alt="Amber serum dropper bottle resting on wood"></figure>
- <div class="copy">
-  <span class="cap">Your skin report</span>
-  <h2>Begin your <em>analysis</em></h2>
+<section id="analyze">
+ <h2>Begin your <em>analysis</em></h2>
+ <div class="g panel">
   <form id="form" novalidate>
    <fieldset>
     <legend class="cap">Your photo (optional)</legend>
@@ -87,15 +92,15 @@
    </fieldset>
 
    <p class="error" id="error" role="alert"></p>
-   <button class="btn light cap" id="submit">Create my routine</button>
+   <button class="btn" id="submit">Create my routine</button>
   </form>
  </div>
 </section>
 
-<section id="result" hidden></section>
+<section id="result" class="g" hidden></section>
 
 <section id="guide">
- <div class="head fade"><span class="cap mute">The skin guide</span><h2>Know your skin, <em>simply</em></h2><p class="mute">Short guides built on advice from dermatologists. Tap a card to open it.</p></div>
+ <h2>Know your skin, <em>simply</em> <small class="mute">Tap a card to open it. Built on dermatologists' advice.</small></h2>
  <div class="cards" id="cards">
   <button type="button" class="card" aria-expanded="false" aria-controls="g-order"><span class="cap mute">01</span><span class="ct">Routine order</span><span class="mute">Thinnest first, sunscreen last.</span><span class="plus" aria-hidden="true">+</span></button>
   <button type="button" class="card" aria-expanded="false" aria-controls="g-sunscreen"><span class="cap mute">02</span><span class="ct">Sunscreen</span><span class="mute">The step that protects every step.</span><span class="plus" aria-hidden="true">+</span></button>
@@ -218,11 +223,9 @@
  </div>
 </section>
 
-<section class="band" id="handsfeet">
- <figure><img data-p="7670680" data-w="1200" alt="White skincare jars with gold details" style="object-position:50% 65%"></figure>
- <div class="copy">
-  <span class="cap">Hands &amp; feet</span>
-  <h2>Your hands &amp; feet <em>routine</em></h2>
+<section id="handsfeet">
+ <h2>Your hands &amp; feet <em>routine</em></h2>
+ <div class="g panel">
   <form id="hf" novalidate>
    <fieldset>
     <legend class="cap">Your hands</legend>
@@ -242,28 +245,28 @@
     <label class="tick"><input type="checkbox" name="pregnant"> <span>Pregnant, breastfeeding or planning a pregnancy</span></label>
    </fieldset>
    <p class="error" id="hfError" role="alert"></p>
-   <button class="btn light cap">Create my routine</button>
+   <button class="btn">Create my routine</button>
   </form>
  </div>
 </section>
 
-<section id="hfResult" hidden></section>
+<section id="hfResult" class="g" hidden></section>
 
 <section id="checker">
- <div class="head fade"><span class="cap mute">Ingredient checker</span><h2>Read the label, <em>clearly</em></h2><p class="mute">Paste the ingredient list from the back of a product. Add a second product to see if they clash.</p></div>
- <div class="checker">
+ <h2>Read the label, <em>clearly</em> <small class="mute">Paste an ingredient list. Add a second product to check for clashes.</small></h2>
+ <div class="checker g panel">
  <form id="check" novalidate>
   <div class="pair">
    <label><span class="cap mute">Product 1</span><textarea id="a" rows="7" placeholder="Aqua, Niacinamide, Glycerin, Zinc PCA, ..."></textarea></label>
    <label><span class="cap mute">Product 2 (optional)</span><textarea id="b" rows="7" placeholder="Paste a second list to check them together"></textarea></label>
   </div>
   <p class="error" id="checkError" role="alert"></p>
-  <div class="row"><button class="btn cap">Check ingredients</button><button type="button" class="link cap" id="sample">Try an example</button></div>
+  <div class="row"><button class="btn">Check ingredients</button><button type="button" class="link cap" id="sample">Try an example</button></div>
  </form>
  <div id="out" aria-live="polite"></div>
- <p class="small">This checker uses a fixed list of about 35 well-known ingredients and groups. It does not know every ingredient, and the amount of each one matters. It is not medical advice. Cautions follow general guidance from dermatology sources such as the <a href="https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care" target="_blank" rel="noopener">American Academy of Dermatology</a>.</p>
+ <p class="small">This checker uses a fixed list of about 36 well-known ingredients and groups. It does not know every ingredient, and the amount of each one matters. It is not medical advice. Cautions follow general guidance from dermatology sources such as the <a href="https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care" target="_blank" rel="noopener">American Academy of Dermatology</a>.</p>
 </div>
- <div class="head sub-head fade"><span class="cap mute">The library</span><h2>Ingredients with <em>a track record</em></h2></div>
+ <h2 class="sub-head">Ingredients with <em>a track record</em></h2>
  <div class="lib" id="lib"></div>
 </section>
 
@@ -273,6 +276,6 @@
  <p class="small">Not sponsored, no affiliate links, nothing sold here. Product names and photos belong to their brands and are loaded from their official stores. A brand may ask for removal at any time. Prices were read on 7 December 2026 and may have changed. Editorial photos: Pexels.</p>
 </footer>
 </main>
-<script type="module" src="js/app.js?v=10"></script>
+<script type="module" src="js/app.js?v=20"></script>
 </body>
 </html>

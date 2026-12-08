@@ -1,7 +1,7 @@
 import { el, photos, reveal, productGrid, budgetBar } from './cards.js?v=2';
-import './guide.js?v=3';
+import './guide.js?v=4';
 import './checker.js?v=3';
-import './motion.js?v=1';
+import './motion.js?v=2';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 import { closeUps } from './zoom.js';
@@ -189,8 +189,10 @@ function show(answers, ai, aiNote, shots) {
   box.append(dl);
 
   if (concerns.length) {
-    box.append(el('h3', 'sub', 'What it means and what helps'));
-    box.append(...concerns.map(c => {
+    const more = el('details', 'more');
+    more.append(el('summary', '', 'What it means and what helps'));
+    box.append(more);
+    more.append(...concerns.map(c => {
       const item = el('div', 'insight');
       const from = [seen.some(x => x.key === c) && 'seen in photo', answers.concerns.includes(c) && 'you told us'].filter(Boolean).join(' · ');
       item.append(el('span', 'cap mute', from), el('h4', '', CONCERNS[c]),
@@ -210,12 +212,15 @@ function show(answers, ai, aiNote, shots) {
   box.append(alert);
 
   const out = $('#result');
-  const title = el('div', 'head routine');
+  const plan = el('div', 'plan');
+  const title = el('div', 'head');
   title.append(el('span', 'cap mute', 'Chosen for you'), el('h2', '', 'Your routine, curated'));
-  out.replaceChildren(box, title);
-  out.append(budgetBar(out), part('Morning', routine.morning), part('Night', routine.night));
+  const cols = el('div', 'plan-cols');
+  cols.append(part('Morning', routine.morning), part('Night', routine.night));
+  plan.append(title, budgetBar(plan), cols);
+  out.replaceChildren(box, plan);
   const actions = el('div', 'actions');
-  const print = el('button', 'btn cap', 'Save or print my routine');
+  const print = el('button', 'btn', 'Save or print my routine');
   print.onclick = () => window.print();
   actions.append(print);
   out.append(actions);
@@ -225,13 +230,11 @@ function show(answers, ai, aiNote, shots) {
 
 function part(label, steps) {
   const wrap = el('div');
-  wrap.append(el('h2', 'time', label));
+  wrap.append(el('h3', 'time', label));
   steps.forEach((s, i) => {
     const block = el('div', 'step');
     const head = el('header');
-    const left = el('div');
-    left.append(el('span', 'cap mute', `${label} · Step ${i + 1}`), el('h3', '', s.title));
-    head.append(left, el('p', '', s.why));
+    head.append(el('h3', '', `${i + 1}. ${s.title}`), el('p', '', s.why));
     block.append(head, productGrid(s.cat));
     wrap.append(block);
   });
