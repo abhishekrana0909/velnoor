@@ -47,12 +47,11 @@ function tear() {
 tear();
 new ResizeObserver(tear).observe(hero);
 
-// Heading: each word rises softly out of its own line, one after another, then the rest of the copy fades in.
-function reveal() {
-  const h1 = hero.querySelector('h1');
-  h1.setAttribute('aria-label', h1.textContent);
+// Words rise softly out of their own line, one after another. Used on every heading.
+function splitWords(root, start, step) {
   let n = 0;
-  [...h1.childNodes].forEach(node => {
+  const walk = el => [...el.childNodes].forEach(node => {
+    if (node.nodeType === 1 && node.tagName !== 'SMALL' && node.tagName !== 'BR') return walk(node);
     if (node.nodeType !== 3) return;
     const frag = document.createDocumentFragment();
     node.textContent.split(/(\s+)/).forEach(part => {
@@ -61,14 +60,38 @@ function reveal() {
       outer.className = 'w';
       outer.setAttribute('aria-hidden', 'true');
       inner.className = 'wi';
-      inner.style.setProperty('--d', (.15 + n++ * .14) + 's');
+      inner.style.setProperty('--d', (start + n++ * step).toFixed(2) + 's');
       inner.textContent = part;
       outer.append(inner);
       frag.append(outer);
     });
     node.replaceWith(frag);
   });
-  hero.style.setProperty('--after', (.15 + n * .14 + .25) + 's');
-  hero.classList.add('play');
+  root.setAttribute('aria-label', root.textContent.trim());
+  walk(root);
+  return n;
 }
-if (matchMedia('(prefers-reduced-motion:no-preference)').matches) reveal();
+
+if (matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  // Hero plays at once.
+  const n = splitWords(hero.querySelector('h1'), .15, .14);
+  hero.style.setProperty('--after', (.15 + n * .14 + .25) + 's');
+  hero.classList.add('armed', 'play');
+
+  // Every other section plays when it scrolls into view: heading words first, then its panels and cards.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('play');
+    io.unobserve(e.target);
+  }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rest > section:not([hidden]), .rest footer').forEach(sec => {
+    let words = 0;
+    sec.querySelectorAll(':scope > h2, .sub-head').forEach(h => { words += splitWords(h, .05, .09); });
+    sec.querySelectorAll('.steps article, .panel, .card, .lib article').forEach((item, i) => {
+      item.classList.add('rv');
+      item.style.setProperty('--d', (.2 + words * .06 + Math.min(i, 8) * .08).toFixed(2) + 's');
+    });
+    sec.classList.add('armed');
+    io.observe(sec);
+  });
+}
