@@ -1,7 +1,7 @@
 import { el, photos, reveal, productGrid, budgetBar } from './cards.js?v=2';
 import './guide.js?v=4';
 import './checker.js?v=3';
-import './motion.js?v=4';
+import './motion.js?v=5';
 import { CONCERNS, INSIGHTS, LIBRARY, buildRoutine } from './rules.js?v=3';
 import { AI_ENDPOINT } from './config.js?v=2';
 import { closeUps } from './zoom.js';
@@ -158,6 +158,12 @@ function show(answers, ai, aiNote, shots) {
       el('p', '', ai.summary || (seen.length ? 'The details are listed below.' : 'Your skin looks fairly even in this photo.')));
     intro.append(img, words);
     box.append(intro);
+    const big = el('div', 'big');
+    const stat = (n, label) => { const d = el('div'); d.append(el('b', '', String(n)), label); big.append(d); };
+    stat(seen.length, seen.length === 1 ? 'thing noticed' : 'things noticed');
+    if (shots) stat(478, 'face points read');
+    stat(routine.morning.length + routine.night.length, 'steps chosen');
+    box.append(big);
 
     const areas = el('ul', 'areas');
     const width = { mild: 36, moderate: 66, marked: 100 };

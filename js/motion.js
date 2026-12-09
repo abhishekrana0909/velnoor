@@ -86,8 +86,8 @@ if (matchMedia('(prefers-reduced-motion:no-preference)').matches) {
   }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rest > section:not([hidden]), .rest footer').forEach(sec => {
     let words = 0;
-    sec.querySelectorAll(':scope > h2, .sub-head').forEach(h => { words += splitWords(h, .05, .09); });
-    sec.querySelectorAll('.steps article, .panel, .card, .lib article').forEach((item, i) => {
+    sec.querySelectorAll('.title h2, .sub-head').forEach(h => { words += splitWords(h, .05, .09); });
+    sec.querySelectorAll('.title .no, .steps article, .tall, #form > *, #hf > *, .card, .pair, .lib article').forEach((item, i) => {
       item.classList.add('rv');
       item.style.setProperty('--d', (.2 + words * .06 + Math.min(i, 8) * .08).toFixed(2) + 's');
     });
