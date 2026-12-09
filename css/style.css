@@ -31,7 +31,6 @@ button.link{background:none;border:0;border-bottom:1px solid;cursor:pointer;font
 .portrait img{object-position:60% 22%}
 .paper{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
 #sheet,#grainy{fill:var(--paper)}
-#rim{fill:var(--rim)}
 .copy{position:relative;z-index:3;padding:70px 0 0 clamp(40px,5vw,96px);max-width:640px}
 .hero h1{font-size:clamp(44px,4.6vw,74px);line-height:1.1}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .12em;margin-bottom:-.12em}

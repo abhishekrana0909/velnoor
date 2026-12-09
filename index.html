@@ -19,11 +19,23 @@
  <div class="portrait"><img src="https://images.pexels.com/photos/3762758/pexels-photo-3762758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Woman with clear, glowing skin touching her cheek"></div>
  <svg class="paper" aria-hidden="true">
   <defs>
-   <filter id="fibre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
-   <filter id="lift" x="-10%" y="-10%" width="130%" height="120%"><feDropShadow dx="7" dy="5" stdDeviation="9" flood-color="#5b3826" flood-opacity=".38"/></filter>
-   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <filter id="chunk" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .012" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <filter id="flake" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".07 .03" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <filter id="fibre" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <filter id="lift" x="-20%" y="-20%" width="150%" height="140%">
+    <feDropShadow dx="30" dy="16" stdDeviation="26" flood-color="#4a2a18" flood-opacity=".5" result="far"/>
+    <feDropShadow in="SourceGraphic" dx="10" dy="5" stdDeviation="8" flood-color="#3b1f10" flood-opacity=".6" result="near"/>
+    <feMerge><feMergeNode in="far"/><feMergeNode in="near"/></feMerge>
+   </filter>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <linearGradient id="core" x1="0" x2="1"><stop offset="0" stop-color="#e2c5b0"/><stop offset="1" stop-color="#cfab92"/></linearGradient>
   </defs>
-  <g filter="url(#lift)"><path id="rim" filter="url(#fibre)"/><path id="sheet"/></g>
+  <g filter="url(#lift)">
+   <path id="rim3" fill="url(#core)" filter="url(#chunk)"/>
+   <path id="rim2" fill="#f1dfd1" filter="url(#flake)"/>
+   <path id="rim" fill="#fdf6ef" filter="url(#fibre)"/>
+   <path id="sheet"/>
+  </g>
   <path id="grainy" filter="url(#grain)"/>
  </svg>
  <div class="copy">
@@ -280,6 +292,6 @@
  <p class="small">Not sponsored, no affiliate links, nothing sold here. Product names and photos belong to their brands and are loaded from their official stores. A brand may ask for removal at any time. Prices were read on 7 December 2026 and may have changed. Editorial photos: Pexels.</p>
 </footer>
 </main>
-<script type="module" src="js/app.js?v=30"></script>
+<script type="module" src="js/app.js?v=33"></script>
 </body>
 </html>
